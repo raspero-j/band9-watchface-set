@@ -1,0 +1,31 @@
+name: Build Watchface Assets
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'generate_assets.py'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Generate assets
+        run: python generate_assets.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: band9_full_set
+          path: band9_full_set.zip
+          retention-days: 30
